@@ -25,3 +25,9 @@ dist-ssr/
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables (contains API keys!)
+.env
+
+# Database
+*.db

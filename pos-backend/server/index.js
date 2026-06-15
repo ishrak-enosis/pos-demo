@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import db from './db.js';
@@ -10,7 +11,7 @@ app.use(cors());
 app.use(express.json());
 
 // API to receive orders from the voice AI agent
-app.post('/api/orders', (req, res) => {
+app.post('/api/orders', async (req, res) => {
   try {
     const orderPayload = req.body;
     // Validate basic requirements
@@ -18,7 +19,7 @@ app.post('/api/orders', (req, res) => {
       return res.status(400).json({ error: 'Invalid order payload' });
     }
 
-    const result = processOrder(orderPayload);
+    const result = await processOrder(orderPayload);
     res.status(201).json(result);
   } catch (error) {
     console.error('Error processing order:', error);

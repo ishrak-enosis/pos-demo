@@ -9,17 +9,18 @@ const ACTIVE_PROVIDER = process.env.POS_PROVIDER || 'local';
 /**
  * Adapter layer router.
  * Maps incoming AI payloads to the configured POS provider integration.
+ * Returns a Promise when using async providers (Square, Toast).
  */
-export function processOrder(orderPayload) {
+export async function processOrder(orderPayload) {
   console.log(`Processing order via provider: ${ACTIVE_PROVIDER}`);
   
   switch (ACTIVE_PROVIDER.toLowerCase()) {
     case 'square':
-      // Optionally also save to local DB to keep the local demo dashboard working
-      // processLocalOrder(orderPayload);
-      return processSquareOrder(orderPayload);
+      // Also save to local DB so the Cashier & Kitchen dashboards keep working
+      processLocalOrder(orderPayload);
+      return await processSquareOrder(orderPayload);
     case 'toast':
-      // processLocalOrder(orderPayload);
+      processLocalOrder(orderPayload);
       return processToastOrder(orderPayload);
     case 'local':
     default:
