@@ -1,60 +1,104 @@
-# Drive-Thru POS Demo System
+# POS Backend & Dashboard Module
 
-A simulated interactive dashboard that demonstrates integration between an AI-powered Drive-Thru Voice Agent and a cashier-facing Point of Sale (POS) system.
+This directory contains the Point-of-Sale (POS) backend gateway and the corresponding cashier and kitchen dashboard interfaces. It serves as an integration layer that ingests orders from the AI Voice Agent, adapts the payloads, and sends them to standard POS providers (Local SQLite, Square, or Toast).
 
-## 🚀 Key Features
+## Project Structure
 
-* **AI Voice Agent Simulation**: Run interactive scenario simulations (e.g., *Simple Combo*, *Modified Order*, and *Chicken Order*) showing voice transcripts, real-time speech processing, and state transitions.
-* **Smart Upsell Prompts**: Real-time upsell suggestions driven by customized rules based on current shopping cart context.
-* **Cashier Dashboard**: Track active orders, status progressions (New ➔ Preparing ➔ Ready ➔ Complete), and order volumes in real-time.
-* **POS Adapter Payload Visualizer**: View the raw JSON data schema (`POST /orders`) being compiled and dispatched to simulated POS terminals.
-* **Responsive Layouts**: Toggle between Split View (both AI agent flow and cashier queue) or Cashier Only views.
-
----
-
-## 🛠️ Project Structure
-
-* **[drivethrough_pos_demo.jsx](file:///c:/Users/ishrak/Desktop/pos-demo/drivethrough_pos_demo.jsx)**: Main React component containing application state, layout styling, ordering rules, and scenarios.
-* **[index.html](file:///c:/Users/ishrak/Desktop/pos-demo/index.html)**: HTML entry point that loads the application.
-* **[main.jsx](file:///c:/Users/ishrak/Desktop/pos-demo/main.jsx)**: Entry script that hooks React up to the DOM.
-* **[vite.config.js](file:///c:/Users/ishrak/Desktop/pos-demo/vite.config.js)**: Configures Vite to build and serve the React source code.
+* **`server/`**: The backend Express application.
+  * **`index.js`**: Core server hosting the REST APIs.
+  * **`db.js`**: SQLite database setup and schema initialization.
+  * **`adapter.js`**: Routing layer that maps incoming order payloads to the active POS provider.
+  * **`providers/`**: Integration code for specific POS services:
+    * `local.js`: Saves orders to the local SQLite database.
+    * `square.js`: Prepares payload formatted for the Square Orders API.
+    * `toast.js`: Prepares payload formatted for the Toast Order Management API.
+* **Frontend Dashboards**:
+  * **`App.jsx`**: Main React entry point routing between the dashboards.
+  * **`CashierDashboard.jsx`**: Cashier interface to track order volumes, view bills, search order history, and transition order statuses.
+  * **`KitchenDashboard.jsx`**: Kitchen display system (KDS) showing active orders queued for preparation.
 
 ---
 
-## 💻 Getting Started
+## Getting Started
 
 ### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
+- Node.js (v18+)
 
 ### Installation
-Clone or navigate to the directory and install dependencies:
+Navigate to the `pos-backend` directory and install dependencies:
 ```bash
 npm install
 ```
 
-### Running Locally
-To launch the development server:
-```bash
-npm run dev
+### Configuration
+Set the `POS_PROVIDER` environment variable to configure the active POS adapter:
+* `local` (Default) - Stores orders in local SQLite database.
+* `square` - Simulates Square Orders API integration.
+* `toast` - Simulates Toast API integration.
+
+On Windows (PowerShell):
+```powershell
+$env:POS_PROVIDER="local"
 ```
 
-The app will start running locally at:
-👉 **[http://localhost:5173/](http://localhost:5173/)**
+### Running the Application
+The package scripts allow running the frontend, backend, or both concurrently.
+
+* **Run Frontend and Backend (Recommended)**:
+  ```bash
+  npm run dev
+  ```
+  * Backend API: http://localhost:3001
+  * Frontend App: http://localhost:5173
+
+* **Run Backend Only**:
+  ```bash
+  npm run dev:backend
+  ```
+
+* **Run Frontend Only**:
+  ```bash
+  npm run dev:frontend
+  ```
 
 ---
 
-## 🧩 AI to POS Payload Format
-Orders dispatched by the AI Voice Agent simulate a `POST` request payload to standard cloud POS APIs:
+## API Endpoints
 
-```json
-{
-  "order_id": "1021",
-  "source": "voice_ai",
-  "line_items": [
-    { "item_id": "item_001", "name": "Cheeseburger", "qty": 2, "unit_price": 5.99, "modifiers": [] }
-  ],
-  "total": 11.98,
-  "status": "OPEN",
-  "fulfillment": "drive_thru"
-}
-```
+### 1. Ingest Order
+* **Endpoint**: `POST /api/orders`
+* **Description**: Receives order payloads from the Voice AI agent. It transforms the payload using the configured POS provider.
+* **Payload Example**:
+  ```json
+  {
+    "order_id": "1021",
+    "source": "voice_ai",
+    "line_items": [
+      {
+        "item_id": "item_001",
+        "name": "Cheeseburger",
+        "qty": 2,
+        "unit_price": 5.99,
+        "modifiers": []
+      }
+    ],
+    "total": 11.98,
+    "status": "OPEN",
+    "fulfillment": "drive_thru"
+  }
+  ```
+
+### 2. Fetch Orders
+* **Endpoint**: `GET /api/orders`
+* **Description**: Retrieves a history of all ingested orders (along with nested line items and modifiers), sorted descending by creation time.
+
+### 3. Update Order Status
+* **Endpoint**: `PATCH /api/orders/:id/status`
+* **Description**: Updates the lifecycle status of a specific order (e.g., `New`, `Preparing`, `Ready`, `Complete`).
+* **Payload**:
+  ```json
+  {
+    "status": "Preparing"
+  }
+  ```
+
