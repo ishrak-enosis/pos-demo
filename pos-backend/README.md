@@ -71,7 +71,6 @@ The package scripts allow running the frontend, backend, or both concurrently.
 * **Payload Example**:
   ```json
   {
-    "order_id": "1021",
     "source": "voice_ai",
     "line_items": [
       {

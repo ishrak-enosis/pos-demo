@@ -36,36 +36,36 @@ export default function KitchenDashboard() {
   }
 
   const statusConfig = {
-    new: { bg: "#E4F1FF", text: "#006AFF", label: "New Order" },
-    preparing: { bg: "#FFF3D6", text: "#C47C00", label: "Preparing" },
-    ready: { bg: "#E3F5E1", text: "#1E8B1A", label: "Ready" },
-    done: { bg: "#F3F4F5", text: "#636C73", label: "Completed" }
+    new: { bg: "var(--status-new-bg)", text: "var(--status-new-text)", border: "var(--status-new-border)", label: "New Order" },
+    preparing: { bg: "var(--status-preparing-bg)", text: "var(--status-preparing-text)", border: "var(--status-preparing-border)", label: "Preparing" },
+    ready: { bg: "var(--status-ready-bg)", text: "var(--status-ready-text)", border: "var(--status-ready-border)", label: "Ready" },
+    done: { bg: "var(--status-done-bg)", text: "var(--status-done-text)", border: "var(--status-done-border)", label: "Completed" }
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: "#F7F9FA", color: "#1A1C1E", fontFamily: "Inter, Roboto, sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-main)", color: "var(--text-primary)", paddingBottom: "40px" }}>
 
       {/* Header */}
-      <header style={{ background: "#FFFFFF", borderBottom: "1px solid #E6E9ED", padding: "16px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", boxShadow: "0 1px 3px rgba(0,0,0,0.02)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+      <header style={{ background: "var(--bg-header)", borderBottom: "1px solid var(--border-color)", padding: "16px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", boxShadow: "0 4px 20px rgba(0,0,0,0.15)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 32 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ width: 32, height: 32, borderRadius: 6, background: "#006AFF", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFF", fontWeight: 700, fontSize: 18 }}>
-              P
+            <div style={{ width: 32, height: 32, borderRadius: 8, background: "var(--brand-gradient)", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFF", fontWeight: 800, fontSize: 16, boxShadow: "0 2px 8px rgba(99, 102, 241, 0.4)" }}>
+              K
             </div>
-            <h1 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "#1A1C1E" }}>Kitchen Dashboard</h1>
+            <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: "var(--text-primary)", letterSpacing: "-0.02em" }}>Kitchen Dashboard</h1>
           </div>
-          <nav style={{ display: "flex", gap: 16 }}>
-            <Link to="/" style={{ color: "#006AFF", textDecoration: "none", fontWeight: 600 }}>Kitchen</Link>
-            <Link to="/cashier" style={{ color: "#636C73", textDecoration: "none", fontWeight: 500 }}>Cashier</Link>
+          <nav style={{ display: "flex", gap: 20 }}>
+            <Link to="/" className="nav-link active">Kitchen</Link>
+            <Link to="/cashier" className="nav-link">Cashier</Link>
           </nav>
         </div>
         <div style={{ display: "flex", gap: 24 }}>
           {["new", "preparing", "ready"].map(s => (
             <div key={s} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-              <span style={{ fontSize: 20, fontWeight: 700, color: statusConfig[s].text }}>
+              <span style={{ fontSize: 22, fontWeight: 700, color: statusConfig[s].text }}>
                 {orders.filter(o => o.status === s).length}
               </span>
-              <span style={{ fontSize: 11, fontWeight: 600, color: "#636C73", textTransform: "uppercase", letterSpacing: "0.05em", marginTop: 2 }}>
+              <span style={{ fontSize: 10, fontWeight: 600, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.08em", marginTop: 2 }}>
                 {statusConfig[s].label}
               </span>
             </div>
@@ -74,52 +74,44 @@ export default function KitchenDashboard() {
       </header>
 
       {/* Order Grid */}
-      <main style={{ padding: "24px", maxWidth: 1400, margin: "0 auto" }}>
+      <main style={{ padding: "32px 24px", maxWidth: 1400, margin: "0 auto" }}>
         {orders.length === 0 && (
-          <div style={{ textAlign: "center", marginTop: 100, color: "#8E96A0" }}>
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ margin: "0 auto 16px" }}>
+          <div style={{ textAlign: "center", marginTop: 100, color: "var(--text-muted)" }}>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ margin: "0 auto 16px", stroke: "var(--text-muted)" }}>
               <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
               <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
               <line x1="12" y1="22.08" x2="12" y2="12"></line>
             </svg>
-            <h2 style={{ fontSize: 18, fontWeight: 500, margin: "0 0 8px 0", color: "#1A1C1E" }}>No active orders</h2>
-            <p style={{ margin: 0, fontSize: 14 }}>Orders sent to the API will appear here instantly.</p>
+            <h2 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px 0", color: "var(--text-primary)" }}>No active orders</h2>
+            <p style={{ margin: 0, fontSize: 14, color: "var(--text-secondary)" }}>Orders sent to the API will appear here instantly.</p>
           </div>
         )}
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 20 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 24 }}>
           {orders.map(order => {
             const conf = statusConfig[order.status];
             
             return (
-              <div key={order.id} style={{
-                background: "#FFFFFF",
-                borderRadius: 12,
-                boxShadow: "0 2px 8px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02)",
-                border: "1px solid #E6E9ED",
-                overflow: "hidden",
-                display: "flex",
-                flexDirection: "column",
-                transition: "transform 0.2s, box-shadow 0.2s"
-              }}>
+              <div key={order.id} className="order-card">
                 {/* Order Header */}
-                <div style={{ padding: "16px", borderBottom: "1px solid #E6E9ED" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
+                <div style={{ padding: "16px", borderBottom: "1px solid var(--border-color)", background: "rgba(255,255,255,0.01)" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4 }}>
                     <div>
-                      <div style={{ fontSize: 18, fontWeight: 700, color: "#1A1C1E" }}>#{order.id}</div>
-                      <div style={{ fontSize: 12, color: "#636C73", marginTop: 2 }}>
+                      <div style={{ fontSize: 18, fontWeight: 700, color: "var(--text-primary)" }}>#{order.id}</div>
+                      <div style={{ fontSize: 12, color: "var(--text-secondary)", marginTop: 4 }}>
                         {order.created_at ? new Date(order.created_at + "Z").toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "Just now"}
-                        <span style={{ margin: "0 6px" }}>•</span>
+                        <span style={{ margin: "0 6px", color: "var(--text-muted)" }}>•</span>
                         {order.fulfillment === "drive_thru" ? "Drive-Thru" : "Dine-in"}
                       </div>
                     </div>
                     <div style={{
                       padding: "4px 10px", 
                       borderRadius: 20, 
-                      fontSize: 12, 
+                      fontSize: 11, 
                       fontWeight: 600,
                       background: conf.bg,
-                      color: conf.text
+                      color: conf.text,
+                      border: `1px solid ${conf.border}`
                     }}>
                       {conf.label}
                     </div>
@@ -127,15 +119,17 @@ export default function KitchenDashboard() {
                 </div>
 
                 {/* Order Items */}
-                <div style={{ padding: "16px", flex: 1 }}>
+                <div style={{ padding: "20px 16px", flex: 1 }}>
                   {order.items.map((item, i) => (
-                    <div key={i} style={{ display: "flex", marginBottom: 12, fontSize: 14 }}>
-                      <div style={{ width: 24, fontWeight: 600, color: "#006AFF" }}>{item.qty}</div>
+                    <div key={i} style={{ display: "flex", marginBottom: 16, fontSize: 14, alignItems: "flex-start" }}>
+                      <div style={{ width: 24, fontWeight: 700, color: "var(--brand-color)", fontSize: 15 }}>{item.qty}</div>
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontWeight: 500, color: "#1A1C1E" }}>{item.name}</div>
+                        <div style={{ fontWeight: 600, color: "var(--text-primary)" }}>{item.name}</div>
                         {item.modifiers && item.modifiers.length > 0 && (
-                          <div style={{ fontSize: 13, color: "#636C73", marginTop: 2 }}>
-                            {item.modifiers.map(m => <div key={m}>• {m}</div>)}
+                          <div style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 6, display: "flex", flexDirection: "column", gap: 2 }}>
+                            {item.modifiers.map(m => <div key={m} style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                              <span style={{ color: "var(--text-muted)" }}>•</span> {m}
+                            </div>)}
                           </div>
                         )}
                       </div>
@@ -144,16 +138,17 @@ export default function KitchenDashboard() {
                 </div>
 
                 {/* Order Footer & Actions */}
-                <div style={{ padding: "16px", background: "#FAFBFC", borderTop: "1px solid #E6E9ED" }}>
+                <div style={{ padding: "16px", background: "var(--bg-card-hover)", borderTop: "1px solid var(--border-color)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                    <span style={{ fontSize: 13, fontWeight: 600, color: "#636C73", textTransform: "uppercase" }}>Total</span>
-                    <span style={{ fontSize: 18, fontWeight: 700, color: "#1A1C1E" }}>${order.total.toFixed(2)}</span>
+                    <span style={{ fontSize: 11, fontWeight: 600, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>Total Value</span>
+                    <span style={{ fontSize: 18, fontWeight: 700, color: "var(--text-primary)" }}>${order.total.toFixed(2)}</span>
                   </div>
 
                   {order.status === "new" && (
                     <button 
                       onClick={() => updateOrderStatus(order.id, "preparing")}
-                      style={{ width: "100%", padding: "12px", background: "#006AFF", color: "#FFF", border: "none", borderRadius: 8, fontSize: 14, fontWeight: 600, cursor: "pointer", boxShadow: "0 1px 2px rgba(0,106,255,0.2)" }}
+                      className="btn-primary"
+                      style={{ width: "100%", padding: "12px", fontSize: 14 }}
                     >
                       Start Preparing
                     </button>
@@ -161,7 +156,8 @@ export default function KitchenDashboard() {
                   {order.status === "preparing" && (
                     <button 
                       onClick={() => updateOrderStatus(order.id, "ready")}
-                      style={{ width: "100%", padding: "12px", background: "#1E8B1A", color: "#FFF", border: "none", borderRadius: 8, fontSize: 14, fontWeight: 600, cursor: "pointer", boxShadow: "0 1px 2px rgba(30,139,26,0.2)" }}
+                      className="btn-success"
+                      style={{ width: "100%", padding: "12px", fontSize: 14 }}
                     >
                       Mark as Ready
                     </button>
@@ -169,14 +165,18 @@ export default function KitchenDashboard() {
                   {order.status === "ready" && (
                     <button 
                       onClick={() => updateOrderStatus(order.id, "done")}
-                      style={{ width: "100%", padding: "12px", background: "#FFFFFF", color: "#1A1C1E", border: "1px solid #E6E9ED", borderRadius: 8, fontSize: 14, fontWeight: 600, cursor: "pointer", boxShadow: "0 1px 2px rgba(0,0,0,0.05)" }}
+                      className="btn-secondary"
+                      style={{ width: "100%", padding: "11px", fontSize: 14 }}
                     >
                       Complete Order
                     </button>
                   )}
                   {order.status === "done" && (
-                    <div style={{ width: "100%", padding: "12px", textAlign: "center", color: "#8E96A0", fontSize: 14, fontWeight: 500 }}>
-                      ✓ Order Completed
+                    <div style={{ width: "100%", padding: "12px", textAlign: "center", color: "var(--text-muted)", fontSize: 14, fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ stroke: "var(--status-ready-text)" }}>
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      Order Completed
                     </div>
                   )}
                 </div>

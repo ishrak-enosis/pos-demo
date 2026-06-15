@@ -39,10 +39,10 @@ export default function CashierDashboard() {
   const grandTotal = subtotal + taxAmount + tipAmount;
 
   const statusConfig = {
-    new: { bg: "#E4F1FF", text: "#006AFF", label: "New Order" },
-    preparing: { bg: "#FFF3D6", text: "#C47C00", label: "Preparing" },
-    ready: { bg: "#E3F5E1", text: "#1E8B1A", label: "Ready" },
-    done: { bg: "#F3F4F5", text: "#636C73", label: "Completed" }
+    new: { bg: "var(--status-new-bg)", text: "var(--status-new-text)", border: "var(--status-new-border)", label: "New Order" },
+    preparing: { bg: "var(--status-preparing-bg)", text: "var(--status-preparing-text)", border: "var(--status-preparing-border)", label: "Preparing" },
+    ready: { bg: "var(--status-ready-bg)", text: "var(--status-ready-text)", border: "var(--status-ready-border)", label: "Ready" },
+    done: { bg: "var(--status-done-bg)", text: "var(--status-done-text)", border: "var(--status-done-border)", label: "Completed" }
   };
 
   const handlePrint = () => {
@@ -77,20 +77,20 @@ export default function CashierDashboard() {
   });
 
   return (
-    <div style={{ minHeight: "100vh", background: "#F7F9FA", color: "#1A1C1E", fontFamily: "Inter, Roboto, sans-serif", display: "flex", flexDirection: "column" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg-main)", color: "var(--text-primary)", display: "flex", flexDirection: "column" }}>
 
       {/* Header - hide on print */}
-      <header className="no-print" style={{ background: "#FFFFFF", borderBottom: "1px solid #E6E9ED", padding: "16px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", boxShadow: "0 1px 3px rgba(0,0,0,0.02)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+      <header className="no-print" style={{ background: "var(--bg-header)", borderBottom: "1px solid var(--border-color)", padding: "16px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", boxShadow: "0 4px 20px rgba(0,0,0,0.15)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 32 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ width: 32, height: 32, borderRadius: 6, background: "#C47C00", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFF", fontWeight: 700, fontSize: 18 }}>
+            <div style={{ width: 32, height: 32, borderRadius: 8, background: "var(--brand-gradient)", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFF", fontWeight: 800, fontSize: 16, boxShadow: "0 2px 8px rgba(99, 102, 241, 0.4)" }}>
               C
             </div>
-            <h1 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "#1A1C1E" }}>Cashier Dashboard</h1>
+            <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: "var(--text-primary)", letterSpacing: "-0.02em" }}>Cashier Dashboard</h1>
           </div>
-          <nav style={{ display: "flex", gap: 16 }}>
-            <Link to="/" style={{ color: "#636C73", textDecoration: "none", fontWeight: 500 }}>Kitchen</Link>
-            <Link to="/cashier" style={{ color: "#C47C00", textDecoration: "none", fontWeight: 600 }}>Cashier</Link>
+          <nav style={{ display: "flex", gap: 20 }}>
+            <Link to="/" className="nav-link">Kitchen</Link>
+            <Link to="/cashier" className="nav-link active">Cashier</Link>
           </nav>
         </div>
       </header>
@@ -99,31 +99,23 @@ export default function CashierDashboard() {
       <main style={{ display: "flex", flex: 1, overflow: "hidden" }}>
         
         {/* Left Pane - Order List (hide on print) */}
-        <div className="no-print" style={{ width: "350px", borderRight: "1px solid #E6E9ED", background: "#FFFFFF", display: "flex", flexDirection: "column" }}>
-          <div style={{ padding: "16px 16px 12px 16px", borderBottom: "1px solid #E6E9ED", background: "#FAFBFC" }}>
-            <div style={{ fontWeight: 600, marginBottom: "12px" }}>Recent Orders</div>
+        <div className="no-print" style={{ width: "380px", borderRight: "1px solid var(--border-color)", background: "var(--bg-card)", display: "flex", flexDirection: "column" }}>
+          <div style={{ padding: "20px 16px 16px 16px", borderBottom: "1px solid var(--border-color)", background: "var(--bg-card-hover)" }}>
+            <div style={{ fontWeight: 600, marginBottom: "12px", color: "var(--text-primary)", fontSize: "14px", letterSpacing: "0.02em" }}>Recent Orders</div>
             <div style={{ position: "relative" }}>
               <input 
                 type="text" 
                 placeholder="Search by ID, item, status..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                style={{
-                  width: "100%",
-                  padding: "8px 12px 8px 36px",
-                  borderRadius: "6px",
-                  border: "1px solid #E6E9ED",
-                  fontSize: "14px",
-                  outline: "none",
-                  boxSizing: "border-box"
-                }}
+                className="search-input"
               />
               <svg 
                 width="16" 
                 height="16" 
                 viewBox="0 0 24 24" 
                 fill="none" 
-                stroke="#8E96A0" 
+                stroke="currentColor" 
                 strokeWidth="2" 
                 strokeLinecap="round" 
                 strokeLinejoin="round"
@@ -131,7 +123,8 @@ export default function CashierDashboard() {
                   position: "absolute",
                   left: "12px",
                   top: "50%",
-                  transform: "translateY(-50%)"
+                  transform: "translateY(-50%)",
+                  stroke: "var(--text-muted)"
                 }}
               >
                 <circle cx="11" cy="11" r="8"></circle>
@@ -147,7 +140,7 @@ export default function CashierDashboard() {
                     transform: "translateY(-50%)",
                     background: "none",
                     border: "none",
-                    color: "#8E96A0",
+                    color: "var(--text-muted)",
                     cursor: "pointer",
                     padding: 0,
                     fontSize: "16px",
@@ -159,13 +152,13 @@ export default function CashierDashboard() {
               )}
             </div>
           </div>
-          <div style={{ flex: 1, overflowY: "auto", padding: "12px" }}>
+          <div style={{ flex: 1, overflowY: "auto", padding: "16px 12px" }}>
             {orders.length === 0 ? (
-              <div style={{ textAlign: "center", marginTop: 40, color: "#8E96A0", fontSize: 14 }}>
+              <div style={{ textAlign: "center", marginTop: 40, color: "var(--text-muted)", fontSize: 14 }}>
                 No orders yet.
               </div>
             ) : filteredOrders.length === 0 ? (
-              <div style={{ textAlign: "center", marginTop: 40, color: "#8E96A0", fontSize: 14 }}>
+              <div style={{ textAlign: "center", marginTop: 40, color: "var(--text-muted)", fontSize: 14 }}>
                 No matching orders found.
               </div>
             ) : null}
@@ -179,19 +172,21 @@ export default function CashierDashboard() {
                   style={{ 
                     padding: "16px", 
                     marginBottom: "8px", 
-                    borderRadius: "8px",
-                    border: isSelected ? "2px solid #C47C00" : "1px solid #E6E9ED",
-                    background: isSelected ? "#FFFBF0" : "#FFFFFF",
+                    borderRadius: "10px",
+                    border: isSelected ? "2px solid var(--brand-color)" : "1px solid var(--border-color)",
+                    background: isSelected ? "rgba(15, 98, 254, 0.06)" : "var(--bg-card)",
                     cursor: "pointer",
-                    transition: "all 0.1s"
+                    boxShadow: isSelected ? "0 4px 12px rgba(15, 98, 254, 0.08)" : "none",
+                    transition: "all 0.2s"
                   }}
+                  className="transition-all"
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
-                    <span style={{ fontWeight: 700, fontSize: 16 }}>#{order.id}</span>
-                    <span style={{ fontWeight: 600 }}>${order.total.toFixed(2)}</span>
+                    <span style={{ fontWeight: 700, fontSize: 16, color: "var(--text-primary)" }}>#{order.id}</span>
+                    <span style={{ fontWeight: 700, color: "var(--text-primary)" }}>${order.total.toFixed(2)}</span>
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: 13, color: "#636C73" }}>
+                    <span style={{ fontSize: 13, color: "var(--text-secondary)" }}>
                       {order.created_at ? new Date(order.created_at + "Z").toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "Just now"}
                     </span>
                     <span style={{
@@ -200,7 +195,8 @@ export default function CashierDashboard() {
                       fontSize: 11, 
                       fontWeight: 600,
                       background: conf.bg,
-                      color: conf.text
+                      color: conf.text,
+                      border: `1px solid ${conf.border || "transparent"}`
                     }}>
                       {conf.label}
                     </span>
@@ -212,21 +208,18 @@ export default function CashierDashboard() {
         </div>
 
         {/* Right Pane - Receipt View */}
-        <div style={{ flex: 1, padding: "32px", overflowY: "auto", background: "#F7F9FA", display: "flex", justifyContent: "center", alignItems: "flex-start" }}>
+        <div style={{ flex: 1, padding: "32px", overflowY: "auto", background: "var(--bg-main)", display: "flex", justifyContent: "center", alignItems: "flex-start" }}>
           {selectedOrder ? (
-            <div style={{ width: "100%", maxWidth: "400px", display: "flex", flexDirection: "column", gap: "24px" }}>
+            <div style={{ width: "100%", maxWidth: "420px", display: "flex", flexDirection: "column", gap: "24px" }}>
               <div className="no-print" style={{ display: "flex", justifyContent: "flex-end" }}>
                 <button 
                   onClick={handlePrint}
-                  style={{
-                    padding: "10px 20px", background: "#1A1C1E", color: "#FFF", border: "none", 
-                    borderRadius: "6px", fontSize: 14, fontWeight: 600, cursor: "pointer",
-                    display: "flex", alignItems: "center", gap: "8px"
-                  }}
+                  className="btn-primary"
+                  style={{ padding: "10px 20px", fontSize: 14 }}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <path d="M6 18H4a2 2 0 0 0-2-2v-5a2 2 0 0 0 2-2h16a2 2 0 0 0 2 2v5a2 2 0 0 0-2 2h-2"></path>
                     <rect x="6" y="14" width="12" height="8"></rect>
                   </svg>
                   Print Bill
@@ -235,12 +228,12 @@ export default function CashierDashboard() {
 
               {/* Tip Selector */}
               <div className="no-print" style={{
-                background: "#FFFFFF",
+                background: "var(--bg-card)",
                 padding: "16px 20px",
-                borderRadius: "8px",
-                border: "1px solid #E6E9ED"
+                borderRadius: "12px",
+                border: "1px solid var(--border-color)"
               }}>
-                <div style={{ fontSize: 13, fontWeight: 600, color: "#636C73", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text-secondary)", marginBottom: "12px", textTransform: "uppercase", letterSpacing: "0.08em" }}>
                   Add Tip
                 </div>
                 <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
@@ -256,23 +249,24 @@ export default function CashierDashboard() {
                       onClick={() => { setTipPercent(opt.value); if (opt.value !== 'custom') setCustomTip(""); }}
                       style={{
                         padding: "8px 16px",
-                        borderRadius: "6px",
-                        border: tipPercent === opt.value ? "2px solid #C47C00" : "1px solid #E6E9ED",
-                        background: tipPercent === opt.value ? "#FFFBF0" : "#FFFFFF",
-                        color: tipPercent === opt.value ? "#C47C00" : "#1A1C1E",
+                        borderRadius: "8px",
+                        border: tipPercent === opt.value ? "2px solid var(--brand-color)" : "1px solid var(--border-color)",
+                        background: tipPercent === opt.value ? "rgba(15, 98, 254, 0.08)" : "rgba(0, 0, 0, 0.02)",
+                        color: tipPercent === opt.value ? "var(--brand-color)" : "var(--text-primary)",
                         fontWeight: 600,
                         fontSize: 13,
                         cursor: "pointer",
                         transition: "all 0.15s"
                       }}
+                      className="transition-all"
                     >
                       {opt.label}
                     </button>
                   ))}
                 </div>
                 {tipPercent === 'custom' && (
-                  <div style={{ marginTop: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
-                    <span style={{ fontWeight: 600, color: "#636C73" }}>$</span>
+                  <div style={{ marginTop: "12px", display: "flex", alignItems: "center", gap: "8px" }}>
+                    <span style={{ fontWeight: 600, color: "var(--text-secondary)" }}>$</span>
                     <input
                       type="number"
                       min="0"
@@ -283,7 +277,9 @@ export default function CashierDashboard() {
                       style={{
                         padding: "8px 12px",
                         borderRadius: "6px",
-                        border: "1px solid #E6E9ED",
+                        background: "rgba(255,255,255,0.04)",
+                        border: "1px solid var(--border-color)",
+                        color: "var(--text-primary)",
                         fontSize: 14,
                         width: "100px",
                         outline: "none"
@@ -297,14 +293,15 @@ export default function CashierDashboard() {
               <div className="print-area" style={{ 
                 background: "#FFFFFF", 
                 padding: "32px", 
-                boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
+                borderRadius: "8px",
+                boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
                 fontFamily: "'Courier New', Courier, monospace",
-                color: "#000"
+                color: "#111827"
               }}>
-                <div style={{ textAlign: "center", marginBottom: "24px", borderBottom: "1px dashed #CCC", paddingBottom: "16px" }}>
-                  <h2 style={{ margin: "0 0 8px 0", fontSize: 24, fontWeight: "bold" }}>POS RESTAURANT</h2>
-                  <div style={{ fontSize: 12, color: "#444" }}>123 Demo Street, City, State 12345</div>
-                  <div style={{ fontSize: 12, color: "#444" }}>Tel: (555) 123-4567</div>
+                <div style={{ textAlign: "center", marginBottom: "24px", borderBottom: "1px dashed #D1D5DB", paddingBottom: "16px" }}>
+                  <h2 style={{ margin: "0 0 8px 0", fontSize: 24, fontWeight: "bold", color: "#111827" }}>POS RESTAURANT</h2>
+                  <div style={{ fontSize: 12, color: "#4B5563" }}>123 Demo Street, City, State 12345</div>
+                  <div style={{ fontSize: 12, color: "#4B5563" }}>Tel: (555) 123-4567</div>
                 </div>
 
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "24px", fontSize: 14 }}>
@@ -320,25 +317,25 @@ export default function CashierDashboard() {
 
                 <table style={{ width: "100%", fontSize: 14, marginBottom: "24px", borderCollapse: "collapse" }}>
                   <thead>
-                    <tr style={{ borderBottom: "1px solid #000" }}>
-                      <th style={{ textAlign: "left", paddingBottom: "8px" }}>QTY</th>
-                      <th style={{ textAlign: "left", paddingBottom: "8px" }}>ITEM</th>
-                      <th style={{ textAlign: "right", paddingBottom: "8px" }}>PRICE</th>
+                    <tr style={{ borderBottom: "1px solid #111827" }}>
+                      <th style={{ textAlign: "left", paddingBottom: "8px", color: "#111827" }}>QTY</th>
+                      <th style={{ textAlign: "left", paddingBottom: "8px", color: "#111827" }}>ITEM</th>
+                      <th style={{ textAlign: "right", paddingBottom: "8px", color: "#111827" }}>PRICE</th>
                     </tr>
                   </thead>
                   <tbody>
                     {selectedOrder.items.map((item, i) => (
-                      <tr key={i}>
-                        <td style={{ padding: "8px 0", verticalAlign: "top" }}>{item.qty}</td>
-                        <td style={{ padding: "8px 0", verticalAlign: "top" }}>
-                          <div>{item.name}</div>
+                      <tr key={i} style={{ borderBottom: "1px solid #F3F4F6" }}>
+                        <td style={{ padding: "8px 0", verticalAlign: "top", color: "#111827" }}>{item.qty}</td>
+                        <td style={{ padding: "8px 0", verticalAlign: "top", color: "#111827" }}>
+                          <div style={{ fontWeight: "bold" }}>{item.name}</div>
                           {item.modifiers && item.modifiers.length > 0 && (
-                            <div style={{ fontSize: 12, color: "#555", marginTop: 4 }}>
+                            <div style={{ fontSize: 12, color: "#4B5563", marginTop: 4 }}>
                               {item.modifiers.map(m => <div key={m}>- {m}</div>)}
                             </div>
                           )}
                         </td>
-                        <td style={{ padding: "8px 0", textAlign: "right", verticalAlign: "top" }}>
+                        <td style={{ padding: "8px 0", textAlign: "right", verticalAlign: "top", color: "#111827" }}>
                           {item.unit_price ? `$${(item.unit_price * item.qty).toFixed(2)}` : "-"}
                         </td>
                       </tr>
@@ -346,71 +343,48 @@ export default function CashierDashboard() {
                   </tbody>
                 </table>
 
-                <div style={{ borderTop: "1px solid #000", paddingTop: "16px", marginBottom: "24px" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, marginBottom: "6px" }}>
+                <div style={{ borderTop: "1px solid #111827", paddingTop: "16px", marginBottom: "24px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, marginBottom: "6px", color: "#4B5563" }}>
                     <span>Subtotal</span>
-                    <span>${subtotal.toFixed(2)}</span>
+                    <span style={{ color: "#111827" }}>${subtotal.toFixed(2)}</span>
                   </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, marginBottom: "6px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, marginBottom: "6px", color: "#4B5563" }}>
                     <span>Tax ({(TAX_RATE * 100).toFixed(1)}%)</span>
-                    <span>${taxAmount.toFixed(2)}</span>
+                    <span style={{ color: "#111827" }}>${taxAmount.toFixed(2)}</span>
                   </div>
                   {tipAmount > 0 && (
-                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, marginBottom: "6px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, marginBottom: "6px", color: "#4B5563" }}>
                       <span>Tip{tipPercent !== 'custom' ? ` (${tipPercent}%)` : ''}</span>
-                      <span>${tipAmount.toFixed(2)}</span>
+                      <span style={{ color: "#111827" }}>${tipAmount.toFixed(2)}</span>
                     </div>
                   )}
-                  <div style={{ borderTop: "1px dashed #999", marginTop: "8px", paddingTop: "8px", display: "flex", justifyContent: "space-between", fontSize: 18, fontWeight: "bold" }}>
+                  <div style={{ borderTop: "1px dashed #9CA3AF", marginTop: "8px", paddingTop: "8px", display: "flex", justifyContent: "space-between", fontSize: 18, fontWeight: "bold", color: "#111827" }}>
                     <span>TOTAL</span>
                     <span>${grandTotal.toFixed(2)}</span>
                   </div>
                 </div>
 
-                <div style={{ textAlign: "center", fontSize: 14 }}>
+                <div style={{ textAlign: "center", fontSize: 14, color: "#111827" }}>
                   <div style={{ fontWeight: "bold", marginBottom: "8px" }}>Thank you for your business!</div>
-                  <div style={{ fontSize: 12 }}>Please come again.</div>
+                  <div style={{ fontSize: 12, color: "#4B5563" }}>Please come again.</div>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="no-print" style={{ marginTop: "100px", textAlign: "center", color: "#8E96A0" }}>
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ margin: "0 auto 16px" }}>
+            <div className="no-print" style={{ marginTop: "100px", textAlign: "center", color: "var(--text-muted)" }}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ margin: "0 auto 16px", stroke: "var(--text-muted)" }}>
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                 <polyline points="14 2 14 8 20 8"></polyline>
                 <line x1="16" y1="13" x2="8" y2="13"></line>
                 <line x1="16" y1="17" x2="8" y2="17"></line>
                 <polyline points="10 9 9 9 8 9"></polyline>
               </svg>
-              <h2 style={{ fontSize: 18, fontWeight: 500, margin: "0 0 8px 0", color: "#1A1C1E" }}>No order selected</h2>
-              <p style={{ margin: 0, fontSize: 14 }}>Select an order from the list to view and print the bill.</p>
+              <h2 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px 0", color: "var(--text-primary)" }}>No order selected</h2>
+              <p style={{ margin: 0, fontSize: 14, color: "var(--text-secondary)" }}>Select an order from the list to view and print the bill.</p>
             </div>
           )}
         </div>
       </main>
-
-      {/* Print Styles */}
-      <style dangerouslySetInnerHTML={{__html: `
-        @media print {
-          body * {
-            visibility: hidden;
-          }
-          .print-area, .print-area * {
-            visibility: visible;
-          }
-          .print-area {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            padding: 0 !important;
-            box-shadow: none !important;
-          }
-          .no-print {
-            display: none !important;
-          }
-        }
-      `}} />
     </div>
   );
 }
